@@ -1,0 +1,12 @@
+aiohttp==3.*
+cchardet==2.*
+aiodns==2.*
+beautifulsoup4==4.*
+requests==2.*
+pymorphy2==0.8
+pymorphy2-dicts==2.*
+DAWG-Python==0.7.*
+anyio==4.11.0
+async-timeout==5.0.1
+pytest==7.4.4
+pytest-asyncio==0.23.8

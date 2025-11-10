@@ -34,6 +34,10 @@ ANALYSIS_TIMEOUT = 3
 MAX_URLS_PER_REQUEST = 10
 
 
+morph_analyzer = pymorphy2.MorphAnalyzer()
+charged_words_cache = None
+
+
 @contextmanager
 def track_processing_time():
     """Замеряет время обработки статьи."""
@@ -140,14 +144,19 @@ async def process_article(session, morph, charged_words, url, results):
 
 async def process_articles_batch(urls):
     """Параллельно обрабатывает список статей."""
-    morph = pymorphy2.MorphAnalyzer()
     charged_words = load_charged_words()
     results = []
 
     async with aiohttp.ClientSession() as session:
         async with anyio.create_task_group() as tg:
             for url in urls:
-                tg.start_soon(process_article, session, morph, charged_words, url, results)
+                tg.start_soon(process_article,
+                              session,
+                              morph_analyzer,
+                              charged_words,
+                              url,
+                              results
+                )
 
     return results
 
